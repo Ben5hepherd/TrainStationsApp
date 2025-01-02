@@ -1,0 +1,22 @@
+<div>
+    <mat-card class="card">
+        Result: {{stations.length}} stations | Full coverage: {{wholeStationCoverage}} | No coverage:
+        {{noStationCoverage}}
+    </mat-card>
+    <mat-card class="card" *ngIf="!isLoading && pieChartData.length > 0">
+        <pie-chart [data]="pieChartData"></pie-chart>
+    </mat-card>
+    <mat-card class="card">
+        <span *ngFor="let station of stations">
+            <p>{{station.Name}} - {{station.StepFreeAccess}}</p>
+        </span>
+    </mat-card>
+</div>
+
+<div class="overlay" *ngIf="isLoading">
+    <div class="overlay__wrapper">
+        <div class="overlay__spinner">
+            <mat-spinner></mat-spinner>
+        </div>
+    </div>
+</div>
