@@ -2,6 +2,95 @@
     margin: 10px;
 }
 
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-header h1,
+.page-header p,
+.filters h2,
+.chart-card h2,
+.stations-card h2 {
+    margin-top: 0;
+}
+
+.page-header p {
+    margin-bottom: 0;
+}
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: minmax(600px, 1.2fr) minmax(420px, 0.8fr);
+    gap: 10px;
+    align-items: start;
+    margin: 0 10px;
+}
+
+.analysis-grid mat-card {
+    min-width: 0;
+}
+
+.chart-card {
+    margin: 0;
+    overflow: hidden;
+}
+
+.stations-card {
+    margin: 0;
+    min-height: 520px;
+}
+
+.stations-table-container {
+    max-height: 420px;
+    overflow: auto;
+}
+
+.stations-table-container table {
+    min-width: 760px;
+}
+
+.datatable-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 8px 12px;
+    align-items: start;
+}
+
+th.mat-header-cell,
+td.mat-cell {
+    padding-right: 16px;
+}
+
+
+
+.step-free-select {
+    width: 100%;
+}
+
+.category-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 2px;
+}
+
+.selected-category {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 8px;
+    max-width: 100%;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.34375em;
+}
+
 .overlay {
     position: fixed;
     top: 0;
@@ -23,3 +112,13 @@
     top: 50%;
     transform: translate(-50%, -50%);
   }
+
+@media (max-width: 1100px) {
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .datatable-filters {
+        grid-template-columns: 1fr;
+    }
+}

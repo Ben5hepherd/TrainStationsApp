@@ -1,16 +1,89 @@
 <div>
-    <mat-card class="card">
-        Result: {{stations.length}} stations | Full coverage: {{wholeStationCoverage}} | No coverage:
-        {{noStationCoverage}}
+    <mat-card class="card page-header">
+        <div>
+            <h1>Train station accessibility</h1>
+            <p>Explore stations by operator and step-free access category.</p>
+        </div>
     </mat-card>
-    <mat-card class="card" *ngIf="!isLoading && pieChartData.length > 0">
-        <pie-chart [data]="pieChartData"></pie-chart>
+
+    <mat-card class="card error-card" *ngIf="errorMessage">
+        {{errorMessage}}
     </mat-card>
-    <mat-card class="card">
-        <span *ngFor="let station of stations">
-            <p>{{station.Name}} - {{station.StepFreeAccess}}</p>
-        </span>
-    </mat-card>
+
+    <div class="analysis-grid">
+        <mat-card class="stations-card">
+            <h2>Stations ({{stations.length}})</h2>
+
+            <div class="datatable-filters">
+                <mat-form-field appearance="outline">
+                    <mat-label>Train operator</mat-label>
+                    <mat-select [(ngModel)]="trainOperatorCode" (selectionChange)="loadStations()">
+                        <mat-option value="">All operators</mat-option>
+                        <mat-option *ngFor="let operator of trainOperators" [value]="operator.code">
+                            {{operator.name}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field class="step-free-select" appearance="outline">
+                    <mat-label>Step-free access categories</mat-label>
+                    <mat-select
+                        [(ngModel)]="selectedStepFreeDescriptions"
+                        (ngModelChange)="applyFilters()"
+                        multiple>
+                        <mat-select-trigger>
+                            <span
+                                *ngFor="let description of selectedStepFreeDescriptions"
+                                class="selected-category">
+                                <span
+                                    class="category-swatch"
+                                    [style.backgroundColor]="getStepFreeDescriptionColor(description)">
+                                </span>
+                                {{description}}
+                            </span>
+                        </mat-select-trigger>
+                        <mat-option
+                            *ngFor="let description of stepFreeDescriptions"
+                            [value]="description">
+                            <span
+                                class="category-swatch"
+                                [style.backgroundColor]="getStepFreeDescriptionColor(description)">
+                            </span>
+                            {{description}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+            </div>
+
+            <div class="stations-table-container">
+                <table mat-table [dataSource]="stationsData" matSort #stationSort="matSort">
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Station name</th>
+                        <td mat-cell *matCellDef="let station">{{station.Name}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="stepFreeAccess">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Step-free access</th>
+                        <td mat-cell *matCellDef="let station">{{station.StepFreeAccess}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="operatorName">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>Operator</th>
+                        <td mat-cell *matCellDef="let station">{{station.OperatorName}}</td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="stationColumns; sticky: true"></tr>
+                    <tr mat-row *matRowDef="let row; columns: stationColumns;"></tr>
+                </table>
+            </div>
+        </mat-card>
+
+        <mat-card class="chart-card" *ngIf="!isLoading && pieChartData.length > 0">
+            <h2>Step-free access</h2>
+            <pie-chart [data]="pieChartData"></pie-chart>
+        </mat-card>
+    </div>
 </div>
 
 <div class="overlay" *ngIf="isLoading">

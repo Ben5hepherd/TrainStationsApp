@@ -2,3 +2,10 @@
     [legendPosition]="legendPosition" [labels]="showLabels" [doughnut]="isDoughnut" (select)="onSelect($event)"
     (activate)="onActivate($event)" (deactivate)="onDeactivate($event)">
 </ngx-charts-pie-chart>
+
+<div class="chart-legend" *ngIf="data?.length">
+    <div class="chart-legend__item" *ngFor="let item of data; let i = index">
+        <span class="chart-legend__swatch" [style.backgroundColor]="getLegendColor(i)"></span>
+        <span>{{item.name}} ({{item.value}})</span>
+    </div>
+</div>

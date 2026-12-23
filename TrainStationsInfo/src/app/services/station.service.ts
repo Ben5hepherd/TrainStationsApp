@@ -1,20 +1,27 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { StationModel } from '../models/station.model';
-import { ROUTER_CONFIGURATION } from '@angular/router';
+import { Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Observable } from "rxjs";
+import { environment } from "src/environments/environment";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class StationService {
+  constructor(private httpClient: HttpClient) {}
 
-  constructor(private httpClient: HttpClient) { }
-
-  getByStationCode(stationCode: string) {
-    return this.httpClient.get(`https://internal.nationalrail.co.uk/xml/4.0/station-${stationCode}.xml`, { responseType: 'text' });
+  getAllStations(): Observable<any> {
+    return this.httpClient.get(`${environment.apiBaseUrl}/stations`);
   }
 
-  getByTrainOperatorCode(trainOperatorCode: string): Promise<string> {
-    return this.httpClient.get(`https://internal.nationalrail.co.uk/xml/4.0/stations-${trainOperatorCode}.xml`, { responseType: 'text' }).toPromise();
+  getByStationCode(crs: string): Observable<any> {
+    return this.httpClient.get(
+      `${environment.apiBaseUrl}/stations/${encodeURIComponent(crs)}`,
+    );
+  }
+
+  getByTrainOperatorCode(toc: string): Observable<any> {
+    return this.httpClient.get(
+      `${environment.apiBaseUrl}/stations/tocs/${encodeURIComponent(toc)}`,
+    );
   }
 }

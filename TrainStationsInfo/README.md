@@ -1,5 +1,14 @@
 # TrainStationsInfo
 
+## National Rail API configuration
+
+The Angular app calls `/api`; API credentials are held by the sibling
+`TrainStationsInfo.BFF` process and must not be placed in Angular environment
+files. See `../TrainStationsInfo.BFF/README.md` for BFF setup.
+
+For local development, start the BFF on port 3000 and run `npm start` in this
+folder. Angular's development proxy forwards `/api` requests to the BFF.
+
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.3.23.
 
 ## Development server
