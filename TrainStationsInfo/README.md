@@ -1,36 +1,59 @@
-# TrainStationsInfo
+# TrainStationsInfo Angular UI
 
-## National Rail API configuration
+Angular 13 application for viewing National Rail station accessibility data.
 
-The Angular app calls `/api`; API credentials are held by the sibling
-`TrainStationsInfo.BFF` process and must not be placed in Angular environment
-files. See `../TrainStationsInfo.BFF/README.md` for BFF setup.
+The UI calls same-origin `/api` routes. API credentials are held by
+`../TrainStationsInfo.BFF`; they must not be placed in Angular environment files or source.
 
-For local development, start the BFF on port 3000 and run `npm start` in this
-folder. Angular's development proxy forwards `/api` requests to the BFF.
+## Prerequisites
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.3.23.
+- Node.js and npm
+- National Rail BFF running locally or a deployment that routes `/api` to it
 
-## Development server
+## Local development
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Install dependencies and start the BFF using the instructions in
+`../TrainStationsInfo.BFF/README.md`.
 
-## Code scaffolding
+In a second terminal:
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```powershell
+cd .\TrainStationsInfo
+npm install
+npm start
+```
+
+Angular is normally available at `http://localhost:4200`. `proxy.conf.json` forwards `/api` to
+`http://localhost:3000`.
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+```powershell
+npm run build
+```
 
-## Running unit tests
+The combined Docker image builds the UI with the Angular production configuration. The resulting
+development bundle remains available under `dist/TrainStationsInfo`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Tests and lint
 
-## Running end-to-end tests
+```powershell
+npm test
+npm run lint
+npm run e2e
+```
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+Some legacy generated test/tooling dependencies may require additional browser or project configuration.
 
-## Further help
+## Application areas
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+- Train operator filter
+- Step-free access category filter
+- Accessible-station pie chart
+- Sortable stations datatable
+- Responsive card-based dashboard layout
+
+## API configuration
+
+Do not add the National Rail API key to Angular. The BFF owns upstream authentication. If `/api` is not
+reachable, confirm the BFF is running and `proxy.conf.json` is being used by `npm start`.

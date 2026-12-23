@@ -11,7 +11,7 @@ const apiKeySecretFile =
   process.env.NATIONAL_RAIL_API_KEY_FILE || "/run/secrets/national_rail_api_key";
 const apiKey = fs.existsSync(apiKeySecretFile)
   ? fs.readFileSync(apiKeySecretFile, "utf8").trim()
-  : process.env.NATIONAL_RAIL_API_KEY;
+  : "";
 const upstreamBaseUrl =
   process.env.NATIONAL_RAIL_API_BASE_URL ||
   "https://api1.raildata.org.uk/1010-nationalrail-knowledgebase-stations-feed-_json_---production5_0";
